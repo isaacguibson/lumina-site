@@ -1,8 +1,19 @@
+:root {
+  --paper: #fbf6f1;
+  --paper2: #f5ebe3;
+  --ink: #211e1c;
+  --muted: #89817c;
+  --coral: #f56856;
+  --coral-dark: #e95443;
+  --line: #eadbd3;
+  --white: #fff;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
-  background: #0f0f0f;
-  color: #fff;
+  background: var(--paper);
+  color: var(--ink);
 }
 
 header {
@@ -10,54 +21,59 @@ header {
   justify-content: space-between;
   align-items: center;
   padding: 20px 40px;
-  background: #111;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
   position: sticky;
   top: 0;
 }
 
 .logo {
-  color: #d8f559;
+  color: var(--coral);
   font-weight: bold;
   font-size: 22px;
 }
 
 nav a {
-  color: #fff;
+  color: var(--ink);
   margin-left: 20px;
   text-decoration: none;
 }
 
 nav a:hover {
-  color: #d8f559;
+  color: var(--coral);
 }
 
 .hero {
   padding: 100px 20px;
   text-align: center;
-  background: radial-gradient(circle at top, #1a1a1a, #000);
+  background: var(--paper2);
 }
 
 .hero h1 {
   font-size: 48px;
-  color: #d8f559;
+  color: var(--coral);
 }
 
 .hero p {
   max-width: 700px;
   margin: 20px auto;
   font-size: 18px;
-  color: #ccc;
+  color: var(--muted);
 }
 
 .btn {
   display: inline-block;
   margin-top: 20px;
   padding: 12px 24px;
-  background: #d8f559;
-  color: #000;
+  background: var(--coral);
+  color: var(--white);
   font-weight: bold;
   border-radius: 8px;
   text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--coral-dark);
 }
 
 .section {
@@ -67,14 +83,14 @@ nav a:hover {
 }
 
 .section h2 {
-  color: #d8f559;
+  color: var(--coral);
 }
 
 footer {
   text-align: center;
   padding: 30px;
-  background: #111;
+  background: #252321;
   margin-top: 50px;
   font-size: 14px;
-  color: #aaa;
+  color: #958d87;
 }
