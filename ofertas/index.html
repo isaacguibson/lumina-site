@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fbf6f1">
+<meta name="description" content="Ofertas e promoções de livros selecionadas pelo Lumina — Clube de Literatura.">
+<title>Ofertas de Livros — Lumina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf6f1;--paper2:#f5ebe3;--ink:#211e1c;--muted:#89817c;
+  --coral:#f56856;--coral-dark:#e95443;--yellow:#f7d96b;--line:#eadbd3;
+  --white:#fff;--shadow:0 24px 70px rgba(73,45,34,.12);
+  --serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+main{flex:1}
+.wrap{width:min(1160px,calc(100% - 48px));margin:auto}
+.eyebrow{font:500 11px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:var(--coral)}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.65)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--coral);display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;background:var(--coral);color:#fff;font-size:13px;font-weight:800;letter-spacing:.04em;border:1px solid var(--coral);box-shadow:0 8px 18px rgba(245,104,86,.2);transition:.25s;cursor:pointer}
+.btn:hover{background:var(--coral-dark);transform:translateY(-2px);box-shadow:0 13px 25px rgba(245,104,86,.28)}
+.btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.btn.secondary{background:#fff;color:var(--ink);border-color:#d9c9c0;box-shadow:none}
+.btn.secondary:hover{border-color:var(--coral);color:var(--coral)}
+.store-buttons{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.store-btn .store-icon{width:18px;height:18px;flex:0 0 18px}
+.store-btn.ios{background:#000;border-color:#000;box-shadow:0 8px 18px rgba(0,0,0,.16)}
+.store-btn.ios:hover{background:#222;border-color:#222;box-shadow:0 13px 25px rgba(0,0,0,.22)}
+.arrow{font-size:16px;line-height:0}
+
+header{height:78px;display:flex;align-items:center;position:sticky;top:0;z-index:20;background:rgba(251,246,241,.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(234,219,211,.7)}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1.4px;color:var(--coral)}
+.logo span{color:var(--ink)}
+.navlinks{display:flex;gap:34px;align-items:center;font-size:13px;color:#756d68}
+.navlinks a:hover,.navlinks a.active{color:var(--coral);font-weight:600}
+.navright{display:flex;align-items:center;gap:12px}
+.navright .btn{padding:11px 16px;font-size:11px}
+.menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--ink);cursor:pointer}
+
+.offers-hero{padding:56px 0 36px;position:relative;overflow:hidden}
+.offers-hero-inner{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px}
+.offers-hero h1{font:800 clamp(34px,5vw,56px)/1.05 var(--serif);letter-spacing:-.04em;margin:14px 0 12px}
+.offers-hero h1 em{font-style:normal;color:var(--coral)}
+.offers-hero p{font-size:15px;line-height:1.7;color:#766e69;max-width:560px;margin:0}
+.offers-meta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:24px}
+.search-box{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;min-width:min(100%,320px);transition:border-color .2s}
+.search-box:focus-within{border-color:var(--coral)}
+.search-box input{border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--ink);width:100%}
+.search-box input::placeholder{color:#a29892}
+.search-clear{border:0;background:#f3eae3;color:#756d68;width:22px;height:22px;border-radius:50%;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:12px;line-height:1;flex-shrink:0}
+.search-clear.visible{display:inline-flex}
+
+.offers-section{padding:8px 0 72px}
+.offers-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.offer-card{display:flex;flex-direction:column;height:100%;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.offer-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(73,45,34,.1);border-color:#dfc6b8}
+.offer-cover-wrap{position:relative;width:100%;aspect-ratio:3/4;background:#f1ede9;overflow:hidden}
+.offer-cover{width:100%;height:100%;object-fit:cover;display:block}
+.offer-cover-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;color:#9b9089;font:500 12px var(--mono);background:#f3ebe4}
+.offer-discount{position:absolute;top:10px;left:10px;background:var(--coral);color:#fff;font:700 11px var(--mono);padding:5px 8px;border-radius:99px;letter-spacing:.03em;box-shadow:0 6px 14px rgba(245,104,86,.3)}
+.offer-body{display:flex;flex:1;flex-direction:column;padding:14px}
+.offer-store{margin:0;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer-title{margin:6px 0 0;font:700 16px/1.28 var(--serif);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.offer-author{margin:4px 0 0;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offer-pricing{margin-top:auto;padding-top:14px}
+.offer-original{margin:0;font-size:12px;color:var(--muted);text-decoration:line-through}
+.offer-price{margin:2px 0 0;font:800 20px/1.1 var(--sans);color:var(--coral)}
+.offer-consult{margin:0;font-size:12px;color:var(--muted)}
+.offer-cta{margin-top:14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(245,104,86,.35);color:var(--coral);font-size:12px;font-weight:700;transition:.2s;background:#fff}
+.offer-cta:hover{background:var(--coral);color:#fff;border-color:var(--coral)}
+
+.skeleton-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sk{background:linear-gradient(90deg,#efe7e0 25%,#f7f1ec 50%,#efe7e0 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;border-radius:8px}
+.sk-cover{width:100%;aspect-ratio:3/4;border-radius:10px}
+.sk-line{height:12px;width:45%}
+.sk-title{height:16px;width:85%}
+.sk-price{height:22px;width:55%;margin-top:8px}
+.sk-btn{height:38px;width:100%;margin-top:4px;border-radius:10px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+.state-box{max-width:460px;margin:24px auto;padding:36px 24px;text-align:center;background:#fff;border:1px dashed var(--line);border-radius:18px}
+.state-box h2{font:700 22px var(--serif);margin:0 0 8px}
+.state-box p{font-size:14px;line-height:1.6;color:var(--muted);margin:0 0 18px}
+
+.load-more-wrap{display:flex;justify-content:center;margin-top:32px}
+.disclaimer{margin-top:28px;text-align:center;font-size:12px;color:var(--muted);line-height:1.6}
+
+.app-banner{padding:56px 0;background:var(--paper2);border-top:1px solid var(--line);text-align:center}
+.app-banner h2{font:700 clamp(26px,4vw,38px)/1.12 var(--serif);margin:10px 0 12px;letter-spacing:-.03em}
+.app-banner p{font-size:15px;color:#766e69;max-width:520px;margin:0 auto 24px;line-height:1.65}
+
+footer{background:#252321;color:#d7d0ca;padding:34px 0}
+.footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px}
+footer .logo{color:var(--coral)}footer .logo span{color:#fff}
+footer p{font-size:11px;color:#958d87}
+.footer-links{display:flex;gap:22px;font-size:11px;color:#b9b1ab}
+
+@media(max-width:1024px){
+  .offers-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .offers-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .offer-body{padding:11px}
+  .offer-title{font-size:14px}
+  .offer-price{font-size:18px}
+}
+@media(max-width:650px){
+  .wrap{width:min(100% - 32px,560px)}
+  header{height:68px}
+  .navlinks{display:none}
+  .navright .btn{display:none}
+  .menu-toggle{display:block}
+  .navlinks.mobile-open{display:flex;position:absolute;top:68px;left:0;right:0;padding:20px 25px;background:var(--paper);border-bottom:1px solid var(--line);flex-direction:column;gap:18px;box-shadow:0 15px 20px rgba(0,0,0,.05)}
+  .offers-hero{padding:36px 0 24px}
+  .search-box{width:100%}
+  .footer-row{flex-direction:column;text-align:center}
+  .footer-links{flex-wrap:wrap;justify-content:center}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">LUMINA<span>.</span></a>
+    <nav class="navlinks" aria-label="Navegação principal">
+      <a href="/#clube">O clube</a>
+      <a href="/#como-funciona">Como funciona</a>
+      <a href="/ofertas" class="active" aria-current="page">Ofertas</a>
+      <a href="/#duvidas">Dúvidas</a>
+    </nav>
+    <div class="navright">
+      <a class="btn" href="/#assinar">BAIXAR O APP <span class="arrow">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Abrir menu" onclick="document.querySelector('.navlinks').classList.toggle('mobile-open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="offers-hero">
+    <div class="wrap">
+      <div class="offers-hero-inner">
+        <div>
+          <span class="pill"><i class="dot"></i> <span id="offers-count-label">Carregando promoções...</span></span>
+          <h1>Ofertas de <em>livros</em> selecionadas pelo Lumina.</h1>
+          <p>As mesmas promoções de parceiros exibidas no aplicativo Lumina, atualizadas para você garimpar sua próxima leitura.</p>
+        </div>
+        <div class="offers-meta">
+          <label class="search-box" aria-label="Filtrar ofertas">
+            <span aria-hidden="true" style="color:#9b9089;font-size:14px">⌕</span>
+            <input id="search-input" type="search" placeholder="Filtrar por título, autor ou loja..." autocomplete="off">
+            <button id="search-clear" class="search-clear" type="button" aria-label="Limpar filtro">✕</button>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offers-section" aria-label="Lista de ofertas de livros">
+    <div class="wrap">
+      <div id="offers-root"></div>
+      <div id="load-more-wrap" class="load-more-wrap" hidden>
+        <button id="load-more-btn" class="btn secondary" type="button">Carregar mais ofertas</button>
+      </div>
+      <p class="disclaimer">Os links acima são links de afiliados. Preços e disponibilidade podem mudar diretamente na loja parceira.</p>
+    </div>
+  </section>
+
+  <section class="app-banner">
+    <div class="wrap">
+      <div class="eyebrow">CLUBE DE LITERATURA LUMINA</div>
+      <h2>Quer resgatar livros físicos com moedas?</h2>
+      <p>Baixe o Lumina, participe dos desafios diários, acumule moedas e troque por livros enviados direto para sua casa.</p>
+      <div class="store-buttons">
+        <a class="btn store-btn ios" href="https://apps.apple.com/br/app/lumina-clube-liter%C3%A1rio/id6831181735" target="_blank" rel="noopener">
+          <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          BAIXAR NO iOS
+        </a>
+        <a class="btn store-btn android" href="https://play.google.com/store/apps/details?id=com.guibsonsoftwares.lumina" target="_blank" rel="noopener">
+          <svg class="store-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.4395 5.5586c-.675 1.1664-1.352 2.3318-2.0274 3.498-.0366-.0155-.0742-.0286-.1113-.043-1.8249-.6957-3.484-.8-4.42-.787-1.8551.0185-3.3544.4643-4.2597.8203-.084-.1494-1.7526-3.021-2.0215-3.4864a1.1451 1.1451 0 0 0-.1406-.1914c-.3312-.364-.9054-.4859-1.379-.203-.475.282-.7136.9361-.3886 1.5019 1.9466 3.3696-.0966-.2158 1.9473 3.3593.0172.031-.4946.2642-1.3926 1.0177C2.8987 12.176.452 14.772 0 18.9902h24c-.119-1.1108-.3686-2.099-.7461-3.0683-.7438-1.9118-1.8435-3.2928-2.7402-4.1836a12.1048 12.1048 0 0 0-2.1309-1.6875c.6594-1.122 1.312-2.2559 1.9649-3.3848.2077-.3615.1886-.7956-.0079-1.1191a1.1001 1.1001 0 0 0-.8515-.5332c-.5225-.0536-.9392.3128-1.0488.5449zm-.0391 8.461c.3944.5926.324 1.3306-.1563 1.6503-.4799.3197-1.188.0985-1.582-.4941-.3944-.5927-.324-1.3307.1563-1.6504.4727-.315 1.1812-.1086 1.582.4941zM7.207 13.5273c.4803.3197.5506 1.0577.1563 1.6504-.394.5926-1.1038.8138-1.584.4941-.48-.3197-.5503-1.0577-.1563-1.6504.4008-.6021 1.1087-.8106 1.584-.4941z"/></svg>
+          BAIXAR NO ANDROID
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <a class="logo" href="/">LUMINA<span>.</span></a>
+    <p>© <span id="year"></span> Lumina — Clube de Literatura. Feito para quem ama histórias.</p>
+    <div class="footer-links">
+      <a href="/privacy.html">Política de Privacidade</a>
+      <a href="/terms.html">Termos e Condições</a>
+      <a href="https://www.instagram.com/clubelumina.app" target="_blank" rel="noopener">Instagram ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const OFFERS_ENDPOINT = "https://thyszejwjzaeyjvrxilw.supabase.co/functions/v1/public-affiliate-offers";
+  const PAGE_SIZE = 12;
+  const currencyFormatter = new Intl.NumberFormat("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
+
+  const root = document.getElementById("offers-root");
+  const countLabel = document.getElementById("offers-count-label");
+  const loadMoreWrap = document.getElementById("load-more-wrap");
+  const loadMoreBtn = document.getElementById("load-more-btn");
+  const searchInput = document.getElementById("search-input");
+  const searchClear = document.getElementById("search-clear");
+
+  document.getElementById("year").textContent = String(new Date().getFullYear());
+  document.querySelectorAll(".navlinks a").forEach((a) =>
+    a.addEventListener("click", () =>
+      document.querySelector(".navlinks").classList.remove("mobile-open"),
+    ),
+  );
+
+  let offers = [];
+  let totalCount = 0;
+  let nextPage = 0;
+  let hasMore = false;
+  let isLoading = false;
+  let searchTerm = "";
+
+  function isSafeHttpsUrl(value) {
+    return typeof value === "string" && /^https:\/\/[^\s/?#@]+\S*$/i.test(value);
+  }
+
+  function formatCurrency(cents) {
+    return currencyFormatter.format(cents / 100);
+  }
+
+  function renderSkeletons(count) {
+    const ul = document.createElement("ul");
+    ul.className = "offers-grid";
+    ul.setAttribute("aria-busy", "true");
+    ul.setAttribute("aria-label", "Carregando ofertas");
+
+    for (let i = 0; i < count; i += 1) {
+      const li = document.createElement("li");
+      li.className = "skeleton-card";
+      li.innerHTML =
+        '<div class="sk sk-cover"></div>' +
+        '<div class="sk sk-line"></div>' +
+        '<div class="sk sk-title"></div>' +
+        '<div class="sk sk-line" style="width:65%"></div>' +
+        '<div class="sk sk-price"></div>' +
+        '<div class="sk sk-btn"></div>';
+      ul.appendChild(li);
+    }
+
+    root.replaceChildren(ul);
+  }
+
+  function renderState(title, text, actionLabel, onAction) {
+    const box = document.createElement("div");
+    box.className = "state-box";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = title;
+    const p = document.createElement("p");
+    p.textContent = text;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn";
+    btn.textContent = actionLabel;
+    btn.addEventListener("click", onAction);
+
+    box.append(h2, p, btn);
+    root.replaceChildren(box);
+  }
+
+  function createOfferCard(offer) {
+    const li = document.createElement("li");
+    const article = document.createElement("article");
+    article.className = "offer-card";
+
+    const coverWrap = document.createElement("div");
+    coverWrap.className = "offer-cover-wrap";
+
+    if (isSafeHttpsUrl(offer.cover_image_url)) {
+      const img = document.createElement("img");
+      img.className = "offer-cover";
+      img.src = offer.cover_image_url;
+      img.alt = "Capa de " + offer.title;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => {
+        img.remove();
+        const fallback = document.createElement("div");
+        fallback.className = "offer-cover-fallback";
+        fallback.textContent = offer.title;
+        coverWrap.appendChild(fallback);
+      });
+      coverWrap.appendChild(img);
+    } else {
+      const fallback = document.createElement("div");
+      fallback.className = "offer-cover-fallback";
+      fallback.textContent = offer.title;
+      coverWrap.appendChild(fallback);
+    }
+
+    if (
+      typeof offer.price_cents === "number" &&
+      typeof offer.original_price_cents === "number" &&
+      offer.original_price_cents > offer.price_cents
+    ) {
+      const pct = Math.round(
+        ((offer.original_price_cents - offer.price_cents) / offer.original_price_cents) * 100,
+      );
+      if (pct > 0) {
+        const badge = document.createElement("span");
+        badge.className = "offer-discount";
+        badge.textContent = "-" + pct + "%";
+        coverWrap.appendChild(badge);
+      }
+    }
+
+    const body = document.createElement("div");
+    body.className = "offer-body";
+
+    const store = document.createElement("p");
+    store.className = "offer-store";
+    store.textContent = offer.store_name || "";
+
+    const title = document.createElement("h2");
+    title.className = "offer-title";
+    title.textContent = offer.title || "";
+
+    const author = document.createElement("p");
+    author.className = "offer-author";
+    author.textContent = offer.author || "";
+
+    const pricing = document.createElement("div");
+    pricing.className = "offer-pricing";
+
+    if (typeof offer.price_cents === "number") {
+      if (
+        typeof offer.original_price_cents === "number" &&
+        offer.original_price_cents > offer.price_cents
+      ) {
+        const original = document.createElement("p");
+        original.className = "offer-original";
+        original.textContent = formatCurrency(offer.original_price_cents);
+        pricing.appendChild(original);
+      }
+      const price = document.createElement("p");
+      price.className = "offer-price";
+      price.textContent = formatCurrency(offer.price_cents);
+      pricing.appendChild(price);
+    } else {
+      const consult = document.createElement("p");
+      consult.className = "offer-consult";
+      consult.textContent = "Consulte o preço na loja";
+      pricing.appendChild(consult);
+    }
+
+    const cta = document.createElement("a");
+    cta.className = "offer-cta";
+    cta.href = isSafeHttpsUrl(offer.affiliate_url) ? offer.affiliate_url : "#";
+    cta.target = "_blank";
+    cta.rel = "noopener noreferrer sponsored";
+    cta.setAttribute(
+      "aria-label",
+      "Ver oferta de " + offer.title + " na loja " + offer.store_name + " (abre em nova aba)",
+    );
+    cta.textContent = "Ver oferta ↗";
+
+    body.append(store, title, author, pricing, cta);
+    article.append(coverWrap, body);
+    li.appendChild(article);
+    return li;
+  }
+
+  function updateCountLabel() {
+    if (totalCount === 0) {
+      countLabel.textContent = "Nenhuma promoção ativa no momento";
+      return;
+    }
+    countLabel.textContent =
+      totalCount.toLocaleString("pt-BR") +
+      (totalCount === 1 ? " promoção disponível" : " promoções disponíveis");
+  }
+
+  function renderOffers() {
+    const normalized = searchTerm.trim().toLowerCase();
+    const visibleOffers = normalized
+      ? offers.filter((offer) => {
+          const haystack = [offer.title, offer.author, offer.store_name]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(normalized);
+        })
+      : offers;
+
+    if (offers.length === 0) {
+      loadMoreWrap.hidden = true;
+      renderState(
+        "Nenhuma promoção disponível",
+        "Volte mais tarde para conferir novas ofertas de livros selecionadas pelo Lumina.",
+        "Atualizar",
+        () => loadPage(0, true),
+      );
+      return;
+    }
+
+    if (visibleOffers.length === 0) {
+      loadMoreWrap.hidden = !hasMore;
+      renderState(
+        "Nenhuma oferta encontrada",
+        "Tente buscar por outro título, autor ou loja parceira.",
+        "Limpar filtro",
+        () => {
+          searchInput.value = "";
+          searchTerm = "";
+          searchClear.classList.remove("visible");
+          renderOffers();
+        },
+      );
+      return;
+    }
+
+    const ul = document.createElement("ul");
+    ul.className = "offers-grid";
+    for (const offer of visibleOffers) {
+      ul.appendChild(createOfferCard(offer));
+    }
+
+    root.replaceChildren(ul);
+    loadMoreWrap.hidden = !hasMore;
+  }
+
+  async function loadPage(page, reset) {
+    if (isLoading) return;
+    isLoading = true;
+
+    if (reset) {
+      offers = [];
+      nextPage = 0;
+      hasMore = false;
+      loadMoreWrap.hidden = true;
+      renderSkeletons(8);
+    } else {
+      loadMoreBtn.disabled = true;
+      loadMoreBtn.textContent = "Carregando...";
+    }
+
+    try {
+      const response = await fetch(
+        OFFERS_ENDPOINT + "?page=" + encodeURIComponent(String(page)) + "&pageSize=" + PAGE_SIZE,
+      );
+      if (!response.ok) {
+        throw new Error("HTTP " + response.status);
+      }
+
+      const payload = await response.json();
+      const incoming = Array.isArray(payload.offers) ? payload.offers : [];
+      offers = reset ? incoming : offers.concat(incoming);
+      totalCount = typeof payload.totalCount === "number" ? payload.totalCount : offers.length;
+      hasMore = Boolean(payload.hasMore);
+      nextPage = page + 1;
+
+      updateCountLabel();
+      renderOffers();
+    } catch (error) {
+      console.error("Erro ao carregar ofertas:", error);
+      if (offers.length === 0) {
+        countLabel.textContent = "Promoções indisponíveis";
+        renderState(
+          "Não foi possível carregar as promoções",
+          "Verifique sua conexão e tente novamente.",
+          "Tentar novamente",
+          () => loadPage(0, true),
+        );
+      } else {
+        loadMoreBtn.textContent = "Tentar carregar mais";
+      }
+    } finally {
+      isLoading = false;
+      loadMoreBtn.disabled = false;
+      if (hasMore && loadMoreBtn.textContent === "Carregando...") {
+        loadMoreBtn.textContent = "Carregar mais ofertas";
+      }
+    }
+  }
+
+  loadMoreBtn.addEventListener("click", () => {
+    void loadPage(nextPage, false);
+  });
+
+  searchInput.addEventListener("input", (event) => {
+    searchTerm = event.target.value || "";
+    searchClear.classList.toggle("visible", searchTerm.length > 0);
+    if (offers.length > 0) renderOffers();
+  });
+
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    searchTerm = "";
+    searchClear.classList.remove("visible");
+    searchInput.focus();
+    if (offers.length > 0) renderOffers();
+  });
+
+  void loadPage(0, true);
+})();
+</script>
+</body>
+</html>
